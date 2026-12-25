@@ -113,7 +113,7 @@ function calculate(){
 ids.forEach(id=>$(id).addEventListener('input',calculate));
 ['loss','profit'].forEach(id=>$(id).addEventListener('input',calculate));
 $('pdfBtn').addEventListener('click',()=>{if(!validate(true)){calculate();return;}calculate();window.print();});
-$('resetBtn').addEventListener('click',()=>{const d={hours:7,minutes:0,grams:245,kg:125,watts:100,tariff:1.25,modelHours:1,prepHours:0,postHours:0,laborRate:25,machineRate:1.5,maintenance:.5,otherMaterial:0,packaging:0,accessories:0,finishing:0,otherCost:0,unitsPerBatch:10,orderQty:1,threshold:5,discount:10,tax:0,payment:0,commission:0};Object.entries(d).forEach(([id,x])=>$(id).value=x);$('loss').value=10;$('profit').value=50;calculate();});
+$('resetBtn').addEventListener('click',()=>{const d={hours:3,minutes:20,grams:245,kg:125,watts:100,tariff:1.25,modelHours:1,prepHours:0,postHours:0,laborRate:25,machineRate:1.5,maintenance:.5,otherMaterial:0,packaging:0,accessories:0,finishing:0,otherCost:0,unitsPerBatch:9,orderQty:1,threshold:5,discount:0,tax:0,payment:0,commission:0};Object.entries(d).forEach(([id,x])=>$(id).value=x);$('loss').value=10;$('profit').value=50;calculate();});
 calculate();
 </script>
 </body></html>
