@@ -25,13 +25,14 @@
 <div class="field"><label>Energia (R$/kWh)<span class="info-icon" tabindex="0" role="img" aria-label="Ajuda: Valor cobrado pela concessionária por quilowatt-hora (kWh). O padrão está em R$ 1,25; ajuste se sua tarifa for diferente." data-tip="Valor cobrado pela concessionária por quilowatt-hora (kWh). O padrão está em R$ 1,25; ajuste se sua tarifa for diferente.">i</span></label><input id="tariff" type="number" min="0" step=".01" value="1.25" required></div>
 </div><p class="section-note"><strong>Como preencher:</strong> todos os dados desta seção representam uma bandeja/placa completa, ou seja, uma impressão inteira. Informe o tempo total, o peso total de filamento e o consumo estimado de energia dessa mesma impressão.</p></section>
 <section class="panel"><h2>2. Mão de obra e máquina</h2><div class="grid">
-<div class="field"><label>Modelagem (horas)<span class="info-icon" tabindex="0" role="img" aria-label="Ajuda: Tempo gasto criando ou modificando o modelo 3D. Se o mesmo projeto for usado em várias bandejas, divida esse tempo entre elas antes de preencher." data-tip="Tempo gasto criando ou modificando o modelo 3D. Se o mesmo projeto for usado em várias bandejas, divida esse tempo entre elas antes de preencher.">i</span></label><input id="modelHours" type="number" min="0" step=".1" value="1" required></div>
+<div class="field"><label>Horas de modelagem<span class="info-icon" tabindex="0" role="img" aria-label="Ajuda: Parte em horas do tempo gasto criando ou modificando o modelo 3D. Informe o tempo total dedicado à modelagem daquela bandeja." data-tip="Parte em horas do tempo gasto criando ou modificando o modelo 3D. Informe o tempo total dedicado à modelagem daquela bandeja.">i</span></label><input id="modelHours" type="number" min="0" step="1" value="1" required></div>
+<div class="field"><label>Minutos de modelagem (0 a 59)<span class="info-icon" tabindex="0" role="img" aria-label="Ajuda: Parte em minutos do tempo de modelagem. Use um número inteiro de 0 a 59, assim como no tempo de impressão." data-tip="Parte em minutos do tempo de modelagem. Use um número inteiro de 0 a 59, assim como no tempo de impressão.">i</span></label><input id="modelMinutes" type="number" min="0" max="59" step="1" value="0" required></div>
 <div class="field"><label>Preparação (horas)<span class="info-icon" tabindex="0" role="img" aria-label="Ajuda: Tempo de trabalho para preparar o arquivo, fatiar, configurar a impressora e iniciar a produção." data-tip="Tempo de trabalho para preparar o arquivo, fatiar, configurar a impressora e iniciar a produção.">i</span></label><input id="prepHours" type="number" min="0" step=".1" value="0" required></div>
 <div class="field"><label>Pós-processamento (horas)<span class="info-icon" tabindex="0" role="img" aria-label="Ajuda: Tempo de trabalho após a impressão: retirar peças, remover suportes, limpar, revisar e separar." data-tip="Tempo de trabalho após a impressão: retirar peças, remover suportes, limpar, revisar e separar.">i</span></label><input id="postHours" type="number" min="0" step=".1" value="0" required></div>
 <div class="field"><label>Valor da hora trabalhada (R$)<span class="info-icon" tabindex="0" role="img" aria-label="Ajuda: Quanto vale uma hora do seu trabalho. É aplicado às horas de modelagem, preparação e pós-processamento." data-tip="Quanto vale uma hora do seu trabalho. É aplicado às horas de modelagem, preparação e pós-processamento.">i</span></label><input id="laborRate" type="number" min="0" step=".5" value="25" required></div>
 <div class="field"><label>Depreciação / uso da máquina (R$/h)<span class="info-icon" tabindex="0" role="img" aria-label="Ajuda: Reserva por hora de impressão para recuperar o investimento e o desgaste da impressora. Informe um valor por hora." data-tip="Reserva por hora de impressão para recuperar o investimento e o desgaste da impressora. Informe um valor por hora.">i</span></label><input id="machineRate" type="number" min="0" step=".1" value="1.50" required></div>
 <div class="field"><label>Manutenção (R$/h)<span class="info-icon" tabindex="0" role="img" aria-label="Ajuda: Reserva por hora de impressão para peças de reposição, lubrificação e manutenção preventiva/corretiva." data-tip="Reserva por hora de impressão para peças de reposição, lubrificação e manutenção preventiva/corretiva.">i</span></label><input id="maintenance" type="number" min="0" step=".1" value=".50" required></div>
-</div><p class="section-note"><strong>Como preencher:</strong> informe suas horas de trabalho e os custos de uso da máquina para produzir uma bandeja. A hora trabalhada remunera seu tempo; depreciação e manutenção são reservas separadas para conservar e repor o equipamento.</p></section>
+</div><p class="section-note"><strong>Como preencher:</strong> informe os tempos de modelagem em horas e minutos, além das horas de preparação e pós-processamento, e os custos de uso da máquina para produzir uma bandeja. A hora trabalhada remunera seu tempo; depreciação e manutenção são reservas separadas para conservar e repor o equipamento.</p></section>
 <section class="panel"><h2>3. Materiais e complementos</h2><div class="grid">
 <div class="field"><label>Outros materiais (R$)<span class="info-icon" tabindex="0" role="img" aria-label="Ajuda: Custo de materiais extras usados na bandeja, além do filamento principal, como ímãs, parafusos ou cola." data-tip="Custo de materiais extras usados na bandeja, além do filamento principal, como ímãs, parafusos ou cola.">i</span></label><input id="otherMaterial" type="number" min="0" step=".01" value="0" required></div>
 <div class="field"><label>Embalagem (R$)<span class="info-icon" tabindex="0" role="img" aria-label="Ajuda: Custo da embalagem necessária para acondicionar o pedido, considerando a quantidade produzida nesta bandeja." data-tip="Custo da embalagem necessária para acondicionar o pedido, considerando a quantidade produzida nesta bandeja.">i</span></label><input id="packaging" type="number" min="0" step=".01" value="0" required></div>
@@ -73,7 +74,7 @@
 </section></aside>
 </div></div>
 <script>
-const ids=['hours','minutes','grams','kg','watts','tariff','modelHours','prepHours','postHours','laborRate','machineRate','maintenance','otherMaterial','packaging','accessories','finishing','otherCost','unitsPerBatch','orderQty','threshold','discount','tax','payment','commission'];
+const ids=['hours','minutes','grams','kg','watts','tariff','modelHours','modelMinutes','prepHours','postHours','laborRate','machineRate','maintenance','otherMaterial','packaging','accessories','finishing','otherCost','unitsPerBatch','orderQty','threshold','discount','tax','payment','commission'];
 const $=id=>document.getElementById(id),v=id=>Number($(id).value),money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const line=(label,n)=>`<div class="line"><span>${label}</span><b>${money(n)}</b></div>`;
 function validate(show=false){
@@ -81,7 +82,7 @@ function validate(show=false){
  let bad=false;
  ids.forEach(id=>{const el=$(id),x=el.value,num=Number(x);if(x===''||!Number.isFinite(num)||num<Number(el.min||0)||(el.max!==''&&num>Number(el.max))){el.setCustomValidity('Preencha com um valor válido dentro do limite permitido.');bad=true;}});
  ['unitsPerBatch','orderQty','threshold'].forEach(id=>{if($(id).value!==''&&!Number.isInteger(v(id))){$(id).setCustomValidity('Informe uma quantidade inteira e positiva.');bad=true;}});
- if($('minutes').value!==''&&(!Number.isInteger(v('minutes'))||v('minutes')>59)){$('minutes').setCustomValidity('Os minutos devem ser um número inteiro entre 0 e 59.');bad=true;}
+ ['minutes','modelMinutes'].forEach(id=>{if($(id).value!==''&&(!Number.isInteger(v(id))||v(id)>59)){$(id).setCustomValidity('Os minutos devem ser um número inteiro entre 0 e 59.');bad=true;}});
  if($('kg').value!==''&&v('kg')<=0){$('kg').setCustomValidity('O preço por kg deve ser maior que zero.');bad=true;}
  if(['tax','payment','commission'].every(id=>$(id).value!=='')&&v('tax')+v('payment')+v('commission')>=95){$('commission').setCustomValidity('A soma das taxas deve ser inferior a 95%.');bad=true;}
  bad=bad||ids.some(id=>!$(id).checkValidity());
@@ -93,7 +94,7 @@ function calculate(){
  const valid=validate(false),num=id=>Number($(id).value)||0;
  const hours=num('hours')+num('minutes')/60,units=Math.max(1,Math.floor(num('unitsPerBatch'))),orderQty=Math.max(1,Math.floor(num('orderQty')));
  const filament=num('grams')*num('kg')/1000,energy=hours*num('watts')/1000*num('tariff');
- const modeling=num('modelHours')*num('laborRate'),prep=num('prepHours')*num('laborRate'),post=num('postHours')*num('laborRate');
+ const modeling=(num('modelHours')+num('modelMinutes')/60)*num('laborRate'),prep=num('prepHours')*num('laborRate'),post=num('postHours')*num('laborRate');
  const machine=hours*num('machineRate'),maintenance=hours*num('maintenance');
  const extras=num('otherMaterial')+num('packaging')+num('accessories')+num('finishing')+num('otherCost');
  const direct=filament+energy+modeling+prep+post+machine+maintenance+extras,reserve=direct*num('loss')/100,costBatch=direct+reserve;
@@ -113,7 +114,7 @@ function calculate(){
 ids.forEach(id=>$(id).addEventListener('input',calculate));
 ['loss','profit'].forEach(id=>$(id).addEventListener('input',calculate));
 $('pdfBtn').addEventListener('click',()=>{if(!validate(true)){calculate();return;}calculate();window.print();});
-$('resetBtn').addEventListener('click',()=>{const d={hours:3,minutes:20,grams:245,kg:125,watts:100,tariff:1.25,modelHours:1,prepHours:0,postHours:0,laborRate:25,machineRate:1.5,maintenance:.5,otherMaterial:0,packaging:0,accessories:0,finishing:0,otherCost:0,unitsPerBatch:9,orderQty:1,threshold:5,discount:0,tax:0,payment:0,commission:0};Object.entries(d).forEach(([id,x])=>$(id).value=x);$('loss').value=10;$('profit').value=50;calculate();});
+$('resetBtn').addEventListener('click',()=>{const d={hours:7,minutes:0,grams:245,kg:125,watts:100,tariff:1.25,modelHours:1,modelMinutes:0,prepHours:0,postHours:0,laborRate:25,machineRate:1.5,maintenance:.5,otherMaterial:0,packaging:0,accessories:0,finishing:0,otherCost:0,unitsPerBatch:10,orderQty:1,threshold:5,discount:10,tax:0,payment:0,commission:0};Object.entries(d).forEach(([id,x])=>$(id).value=x);$('loss').value=10;$('profit').value=50;calculate();});
 calculate();
 </script>
 </body></html>
